@@ -1,4 +1,4 @@
-# Farulife Style tracker
+# Faru LifeStyle tracker
 
 Equipment, income and expense tracker. Installs on iPhone and works offline.
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Farulife Style tracker</title>
+<title>Faru LifeStyle tracker</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Farulife">
+<meta name="apple-mobile-web-app-title" content="Faru LifeStyle">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4f4f7">
 <link rel="manifest" href="manifest.webmanifest">
@@ -95,7 +95,7 @@ form{width:100%;max-width:540px;max-height:92%;overflow:auto;border-radius:34px 
 </head>
 <body>
 <main>
-<div class="brand"><img src="logo.png" alt="Farulife Style logo" width="58" height="58"><div><b>Farulife Style</b><span>A Generation of Fishing</span></div></div>
+<div class="brand"><img src="logo.png" alt="Faru LifeStyle logo" width="58" height="58"><div><b>Faru LifeStyle</b><span>A Generation of Fishing</span></div></div>
 <h1 id="title">Overview</h1>
 <div class="glass note" id="status" role="status" hidden></div>
 
@@ -342,13 +342,13 @@ function clean(x){
   return{v:2,items,gear,cur:x.cur==="USD"?"USD":x.cur==="INR"?"INR":"MVR"};
 }
 $("backup").onclick=async()=>{
-  const name="farulife-backup-"+today()+".json",file=new File([JSON.stringify(data)],name,{type:"application/json"});
+  const name="faru-lifestyle-backup-"+today()+".json",file=new File([JSON.stringify(data)],name,{type:"application/json"});
   if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
   const a=el("a");a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $("restore").onchange=async()=>{
   const f=$("restore").files[0];$("restore").value="";if(!f)return;
-  let next;try{next=clean(JSON.parse(await f.text()))}catch(e){$("backupMsg").textContent="That file isn't a Farulife backup. Choose a farulife-backup file.";return}
+  let next;try{next=clean(JSON.parse(await f.text()))}catch(e){$("backupMsg").textContent="That file isn't a Faru LifeStyle backup. Choose a faru-lifestyle-backup file.";return}
   const b=el("button","btn","Replace current data with "+next.items.length+" entries");
   b.onclick=()=>{if(save(next)){ready=true;$("backupMsg").textContent="Backup restored.";render()}};
   $("backupMsg").replaceChildren(b);
